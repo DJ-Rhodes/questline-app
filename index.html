@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1f2023">
+<meta name="robots" content="noindex">
+<title>Questline</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#1f2023;color:#eeeeec;font:16px/1.6 system-ui,sans-serif;text-align:center}
+main{max-width:32em;padding:24px}
+img{width:96px;height:96px;image-rendering:pixelated}
+h1{font-size:28px;margin:12px 0 8px}
+p{color:#abadb3;margin:0 0 16px}
+ol{text-align:left;color:#abadb3;padding-left:1.3em}
+a.btn{display:inline-block;margin-top:8px;padding:12px 20px;background:#e8b54d;color:#231803;font-weight:600;text-decoration:none;border:2px solid #111214;box-shadow:3px 3px 0 #111214}
+</style>
+</head>
+<body>
+<main>
+  <img src="icon-192.png" alt="">
+  <h1>Questline</h1>
+  <div id="app" hidden><p>Opening your dashboard…</p></div>
+  <div id="web">
+    <p>This page puts Questline in your app drawer. Install it once from Chrome:</p>
+    <ol>
+      <li>Tap the ⋮ menu at the top right.</li>
+      <li>Tap <b>Install app</b> (on some phones it’s <b>Add to home screen</b>, then <b>Install</b>).</li>
+      <li>If an icon also lands on your home screen, long-press it and choose <b>Remove</b>, not Uninstall. It stays in the app drawer.</li>
+    </ol>
+  </div>
+  <a class="btn" id="go" href="https://claude.ai/artifact/UZkxqjgCCS19eD6f6JmCmf">Open Questline</a>
+</main>
+<script>
+const TARGET = 'https://claude.ai/artifact/UZkxqjgCCS19eD6f6JmCmf';
+const asApp = matchMedia('(display-mode: standalone)').matches || new URLSearchParams(location.search).has('app');
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (asApp) {
+  document.getElementById('app').hidden = false;
+  document.getElementById('web').hidden = true;
+  location.replace(TARGET);
+}
+</script>
+</body>
+</html>
